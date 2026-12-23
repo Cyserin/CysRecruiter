@@ -27,6 +27,8 @@ It's the Guild Recruiter from Cys's UI, on its own, for anyone who wants the rec
 
 **Commands:** /cysrecruit opens the window. /cysrecruit settings opens the settings. The minimap button opens the window with a left-click and the settings with a right-click.
 
+**Works with Cys's Guild Hall (optional):** players on your guild's do not invite list are skipped.
+
 Already using Cys's UI? It includes this recruiter, so you don't need both.
 
 Source and bug reports: https://github.com/Cyserin/CysRecruiter

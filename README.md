@@ -33,6 +33,10 @@ Your message can use `{first}` (their first name), `{name}` (their whole name), 
 
 Minimap button: left-click opens the recruiter, right-click opens its settings, drag to move it.
 
+## Works with other addons
+
+The recruiter runs on its own. If you also have **Cys's Guild Hall**, it skips players on your guild's do not invite list and points them out in red if they answer. Without Guild Hall it only knows the removals it saw itself.
+
 ## Using Cys's UI too?
 
 Cys's UI already includes this recruiter. If you have both installed and the UI's Guild Recruiter is switched on, this addon stays out of the way and `/cysrecruit` opens the UI's recruiter. Switch Guild Recruiter off in `/cui` to use this addon instead. Guildies on either version see each other under Also recruiting.

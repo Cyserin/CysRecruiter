@@ -1,13 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+- Chat beside the window: click a player who answered to read the whole conversation and answer there. Messages you type in the normal chat show in it too, and a gold line marks players whose last message you haven't read.
+- Ready answers: pick one of your own texts from the list, change it if you like, and press Enter. Five answers and a reminder, under Your answers in the settings.
+- The /ginvite line to copy now sits at the bottom of that chat. Invite takes you to it.
+- Follow up: players who said yes but aren't in the guild yet get their own list, once they're invited, turned the invite down, or an hour went by. Remind types your reminder for you to send. They leave the list when they join, or after 14 days (you pick).
+- The line under Recruiting now says what a search found, for example 55 Warrior: all 50 have a guild. Before, it only said Nobody new.
+- The welcome message for new members now goes out by itself a few seconds after they join, also while you're AFK. Before, it waited for your next key press and could show up minutes late.
+- Fixed: searches in crowded level ranges no longer spend minutes on level by level and letter by letter when everyone listed already has a guild.
+- Fixed: whispers failing with "The game is refusing whispers sent by addons". The message was over the game's 255 characters once the player's name and your guild were filled in. It now shortens the name to fit, and the settings page shows the length.
+- Fixed: on the settings page, Count members seen in the last showed only "days" without the number. The value box is now as wide as its text needs.
+
 ## 1.1.0
 
 - **Removed before**: the recruiter remembers who was removed from the guild, also after the name clears from the Left the guild list. They are not whispered again, and a red note shows when they answer, leave again or join. It counts removals seen from now on, plus the ones still on the list.
 - A **?** on that note means only the first name matches, so it may be someone else.
-- The welcome message for new members now goes out by itself a few seconds after they join, also while you're AFK. Before, it waited for your next key press and could show up minutes late.
 - Shift-click x on the Left the guild list to forget a removal.
 - Fixed: searches in crowded level ranges find more players. The game lists 50 at most and Cys's recruiter didn't notice when a list was full, so it kept seeing the same people. Full ranges are now searched again by class, then by level, then by letters in the name.
-- Fixed: whispers failing with "The game is refusing whispers sent by addons". The message was over the game's 255 characters once the player's name and your guild were filled in. It now shortens the name to fit, and the settings page shows the length.
 - Searches run every 7 seconds instead of 10.
 
 ## 1.0.0

@@ -18,7 +18,8 @@ It's the Guild Recruiter from Cys's UI, on its own, for anyone who wants the rec
 **How it works**
 - Press **Start**, then play as usual. Each key press or click takes one step: a /who search or one whisper. Your keys still work as normal. It pauses in combat, battlegrounds and arenas.
 - Whispers players without a guild in your level range, never the same player twice within the days you pick.
-- Players who answer show in a small window with an **Invite** button.
+- Players who answer show in a small window with an **Invite** button. Click one to read and answer in a chat beside it, with ready-made answers.
+- **Follow up:** players who said yes but aren't in the guild yet, with a reminder you can send.
 - Optional welcome message in guild chat for new members.
 - **Left the guild:** who left or was removed, even while you were offline.
 - **Guild levels:** members per level bracket. Thin brackets are marked, and you can click one to recruit those levels.

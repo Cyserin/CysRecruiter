@@ -2,7 +2,7 @@
 ## Title: Cys's Guild Recruiter
 ## Notes: Finds players without a guild with /who, whispers them your message and lists the ones who answer so you can invite them. The Guild Recruiter from Cys's UI, on its own. /cysrecruit
 ## Author: Cyserin
-## Version: 1.1.0
+## Version: 1.2.0
 ## SavedVariables: CysRecruiterDB
 ## OptionalDeps: CysUI
 ## IconTexture: Interface\AddOns\CysRecruiter\Media\Logo

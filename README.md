@@ -7,8 +7,9 @@ It's the Guild Recruiter from [Cys's UI](https://github.com/Cyserin/CysUI), on i
 ## How it works
 
 - **Press Start, then play as usual.** The game only allows /who from a real key press or click, so each key press or click on the game world takes one step: a /who search or one whisper. Your keys still work as normal. It pauses in combat, battlegrounds and arenas.
-- **Who gets whispered:** players without a guild in your level range, never the same player twice within the days you pick. Ranges with more than 50 players are searched again one class at a time.
-- **Replies:** players who answer show in the window, interested ones in gold and questions in white. Invite shows `/ginvite Name` in a small box to copy into chat (Ctrl+C, Enter, Ctrl+V, Enter). The game only lets you invite players yourself, never an addon. Your guild rank must be allowed to invite.
+- **Who gets whispered:** players without a guild in your level range, never the same player twice within the days you pick. Full lists (50 players) are searched again in smaller parts.
+- **Replies:** players who answer show in the window, interested ones in gold and questions in white. Click one to read the conversation and answer beside the window, with ready-made answers you can change. Invite shows the `/ginvite Name` line there to copy into chat (Ctrl+C, Enter, Ctrl+V, Enter). The game only lets you invite players yourself, never an addon. Your guild rank must be allowed to invite.
+- **Follow up:** players who said yes but aren't in the guild yet, with a reminder you can send.
 - **Welcome:** an optional welcome in guild chat when someone joins. When several guildies run the recruiter, only one of them welcomes each new member.
 - **Left the guild:** players who left or were removed, with who removed them. Players who left while you were offline show after your next login.
 - **Guild levels:** members per level bracket from the guild roster, with each bracket's share of the guild. Thin brackets are marked. Click a bracket to recruit those levels.
@@ -23,6 +24,7 @@ Your message can use `{first}` (their first name), `{name}` (their whole name) a
 | `/cysrecruit` or `/crecruit` | Open or close the recruiter window |
 | `/cysrecruit start` / `stop` | Start or stop recruiting |
 | `/cysrecruit settings` | Open the settings |
+| `/cysrecruit follow` | List players to follow up |
 | `/cysrecruit left` | List players who left the guild |
 | `/cysrecruit levels` | Members per level bracket |
 | `/cysrecruit reset` | Clear the whisper history for this realm |

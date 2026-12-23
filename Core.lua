@@ -217,6 +217,7 @@ local function RegisterChangelog()
             { version = "1.1.0", date = "2026-12-22",
               added = {
                   "Removed before: the recruiter remembers who was removed from the guild. They are not whispered again, and a red note shows when they answer, leave again or join. It counts removals seen from now on, plus the ones still on the Left the guild list.",
+                  "The welcome message for new members now goes out by itself a few seconds after they join, also while you're AFK. Before, it waited for your next key press and could show up minutes late.",
                   "A ? on that note means only the first name matches. Shift-click x on the Left the guild list forgets a removal.",
               },
               fixed = {

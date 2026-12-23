@@ -124,6 +124,7 @@ end
 -- reads like a block. A message that fits as typed can grow past it once names are filled in, so it is made to
 -- fit: whole name, first name, no name, and only then cut (at a sentence, else at a word).
 local MAX_CHAT = 255
+local WELCOME_LATE = 120 -- seconds after joining that a welcome still makes sense
 local function Trim(text) return (text:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")) end
 function R.Fit(template, name)
     template = template or ""
@@ -169,7 +170,7 @@ local manualRetryAt = 0  -- when to try an addon whisper again
 local awaiting           -- { name, key, t }: chat box opened for this player, waiting for your Enter
 local manualShown        -- hand-send is explained in chat once per session
 local sentText = {}     -- [lower name] = { text, t } for hiding our own whispers
-local pendingWelcome    -- { name } waiting for the next key press
+local pendingWelcome    -- { name, t }: the game refused it by itself, waiting for the next key press
 local welcomeTimers = {} -- [lower name] = cancelled flag table
 local lastNote = ""      -- one-line status for the window
 local frame, kb
@@ -463,7 +464,7 @@ function R.Step()
     if pendingWelcome and not InCombatLockdown() then
         local w = pendingWelcome
         pendingWelcome = nil
-        if IsInGuild() then
+        if IsInGuild() and GetTime() - w.t < WELCOME_LATE then -- a late welcome is worse than none
             local text = R.Fit(db.welcomeMsg, w.name)
             if text ~= "" then SendChat(text, "GUILD") end
         end
@@ -731,6 +732,24 @@ function R.Remove(name)
     if R.Refresh then R.Refresh() end
 end
 
+-- Goes out by itself (guild chat needs no key press on Forever). While the game holds chat back (boss fights) it
+-- tries again, for two minutes. Refused: your next key press sends it, inside the same two minutes.
+local function SendWelcome(name, since)
+    if not db.welcome or not IsInGuild() or GetTime() - since > WELCOME_LATE then return end
+    if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown() then
+        C_Timer.After(10, function() SendWelcome(name, since) end)
+        return
+    end
+    local text = R.Fit(db.welcomeMsg, name)
+    if text == "" then return end
+    whisperBlocked = nil
+    local ok = SendChat(text, "GUILD")
+    if ok and not whisperBlocked then return end
+    pendingWelcome = { name = name, t = since }
+    EnsureListeners()
+    UpdateListeners()
+end
+
 local function StartWelcome(name)
     if not db.welcome then return end
     local k = Key(name)
@@ -741,14 +760,7 @@ local function StartWelcome(name)
         if welcomeTimers[k] ~= token then return end
         welcomeTimers[k] = nil
         if C_ChatInfo and C_ChatInfo.SendAddonMessage then pcall(C_ChatInfo.SendAddonMessage, PREFIX, "W:" .. k, "GUILD") end
-        pendingWelcome = { name = name }
-        if not EnsureListeners() then
-            -- in combat: try again afterwards
-            local f = CreateFrame("Frame")
-            f:RegisterEvent("PLAYER_REGEN_ENABLED")
-            f:SetScript("OnEvent", function(s) s:UnregisterAllEvents(); EnsureListeners(); UpdateListeners() end)
-        end
-        UpdateListeners()
+        SendWelcome(name, GetTime())
     end)
 end
 
@@ -1606,7 +1618,7 @@ CUI:RegisterPage("Guild Recruiter", function(page)
         { "Invites", "The game only lets you invite yourself, never an addon. Players who answer show in the window; Invite shows /ginvite and their name in a small box: Ctrl+C, then Enter, Ctrl+V, Enter (your guild rank must be allowed to invite)." },
         { "Left the guild", "Players who leave or are removed show under the replies in the window, with who removed them. Players who left while you were offline show after your next login. Each name clears by itself after the days above; x takes it off sooner." },
         { "Removed before", "Removals this account saw are remembered after the name clears. Those players get no whisper, and a red note shows when they answer, leave again or join. A ? means only the first name matches. Shift-click x on the Left the guild list forgets one." },
-        { "Welcome", "Sent on your next key press or click after someone joins. When several guildies run this recruiter (or Cys's UI), only one of them welcomes each new member." },
+        { "Welcome", "Sent by itself a few seconds after someone joins, also while you are away. When several guildies run this recruiter (or Cys's UI), only one of them welcomes each new member." },
         { "Guild levels", "Members per level bracket, from the guild roster (alts count too; members not seen within the days above are left out). Each bracket shows its share of the guild in %. Thin brackets are gold and marked few. Click a bracket to recruit those levels; hover it to see who is in it." },
         { "Also recruiting", "Guildies running this recruiter or Cys's UI's right now show under the replies with their levels (and next to a bracket when they recruit exactly those levels), so you can pick other levels." },
         "/cysrecruit opens the window; /cysrecruit start, stop, next, left, levels, settings or minimap. A key press with the chat box open doesn't count.",

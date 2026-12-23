@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Looking for: recruit only healers, tanks or DPS, or only the classes you pick. Each choice has its own classes and its own message, and only those classes get a whisper. Switch in the recruiter window or in the settings.
+- {class} in your messages fills in the player's class.
+- Fixed: changing the levels while a search was out could add searches for the old levels.
+
 ## 1.2.0
 
 - Chat beside the window: click a player who answered to read the whole conversation and answer there. Messages you type in the normal chat show in it too, and a gold line marks players whose last message you haven't read.

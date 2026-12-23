@@ -347,6 +347,172 @@ end
 -- Dropdown: a button showing the current choice; click it to open the list, click a choice to pick it.
 --   options = { { value, "Label" }, ... }   get() -> value   set(value)   prefix = text before the label ("Shows: ")
 --------------------------------------------------------------------------------
+function W.Dropdown(parent, width, options, get, set, prefix)
+    -- a dark field like a text box: the choice in white on the left, a gold chevron on the right
+    local b = CreateFrame("Button", nil, parent)
+    b.prefix = prefix
+    b:SetSize(width, 22)
+    b.bg = W.Texture(b, "BACKGROUND", T.field)
+    b.bg:SetAllPoints()
+    b.edges = W.Border(b, 1, T.line, "BORDER")
+    b.label = W.Text(b, 12, T.text, "LEFT")
+    b.label:SetPoint("LEFT", 8, 0)
+    b.label:SetPoint("RIGHT", -22, 0)
+    b.label:SetWordWrap(false)
+    b.arrow = W.Glyph(b, "down", 8, T.dim, 1.5)
+    b.arrow:SetPoint("RIGHT", -9, 0)
+    function b:Paint()
+        local hot = self.hot or self.open
+        W.SetBorder(self.edges, hot and T.glow or T.line)
+        local ac = hot and T.accent or T.dim
+        self.arrow:SetColor(ac)
+        self.arrow:SetKind(self.open and "up" or "down")
+        local f = self.hot and T.hover or T.field
+        self.bg:SetColorTexture(f[1], f[2], f[3], 1)
+    end
+    function b:SetLabel(text) self.label:SetText(text) end
+    function b:SetActive(on)
+        if on then self:Enable(); self:SetAlpha(1) else self:Disable(); self:SetAlpha(0.4) end
+    end
+    -- a choice too long for the box shows in full in a tooltip
+    b:SetScript("OnEnter", function(s)
+        s.hot = true; s:Paint()
+        if s.label.IsTruncated and s.label:IsTruncated() and not s.open then
+            GameTooltip:SetOwner(s, "ANCHOR_TOP")
+            GameTooltip:AddLine(s.label:GetText() or "", 1, 1, 1)
+            GameTooltip:Show()
+        end
+    end)
+    b:SetScript("OnLeave", function(s) s.hot = false; s:Paint(); if not s.open then GameTooltip:Hide() end end)
+
+    local ROW = 20
+    -- the open list lives in the TOOLTIP strata: above every window, whatever level the window has climbed to
+    local list = CreateFrame("Frame", nil, UIParent)
+    list:SetFrameStrata("TOOLTIP")
+    list:SetFrameLevel(50)
+    list:SetClampedToScreen(true)
+    -- options can be a function returning the list (read again each time the list opens)
+    local function Opts() if type(options) == "function" then return options() or {} end return options end
+    list:SetSize(width, #Opts() * ROW + 6)
+    W.Texture(list, "BACKGROUND", { T.bg[1], T.bg[2], T.bg[3], 0.98 }):SetAllPoints()
+    W.Border(list, 1, T.border, "BORDER")
+    list:Hide()
+
+    -- clicking anywhere else closes the list
+    local catcher = CreateFrame("Button", nil, UIParent)
+    catcher:SetAllPoints(UIParent)
+    catcher:SetFrameStrata("TOOLTIP")
+    catcher:SetFrameLevel(40)
+    catcher:Hide()
+    catcher:SetScript("OnClick", function() list:Hide() end)
+    list:SetScript("OnShow", function() catcher:Show(); b.open = true; b:Paint() end)
+    list:SetScript("OnHide", function() catcher:Hide(); b.open = false; b:Paint() end)
+
+    local function Text(opt)
+        return (b.prefix or "") .. opt[2]
+    end
+    function b:Refresh()
+        local cur = get()
+        local opts = Opts()
+        local shown = opts[1] and Text(opts[1]) or ""
+        for _, o in ipairs(opts) do
+            if o[1] == cur then shown = Text(o) end
+        end
+        self:SetLabel(shown)
+    end
+
+    -- list rows: a soft band under the mouse; the current choice in gold with a bar on its left
+    local rows = {}
+    local function MakeRow(i)
+        local row = CreateFrame("Button", nil, list)
+        row:SetSize(width - 8, ROW)
+        row:SetPoint("TOPLEFT", 4, -3 - (i - 1) * ROW)
+        row.hl = row:CreateTexture(nil, "BACKGROUND")
+        row.hl:SetColorTexture(1, 1, 1, 0.06)
+        row.hl:SetAllPoints()
+        row.hl:Hide()
+        row.bar = W.Texture(row, "BORDER", T.brand)
+        row.bar:SetPoint("TOPLEFT", 0, -3); row.bar:SetPoint("BOTTOMLEFT", 0, 3); row.bar:SetWidth(2)
+        row.label = W.Text(row, 12, T.text, "LEFT")
+        row.label:SetPoint("LEFT", 10, 0)
+        row.label:SetPoint("RIGHT", -6, 0)
+        row.label:SetWordWrap(false)
+        function row:Paint()
+            local c = self.current and T.accent or (self.hot and T.desc or T.text)
+            self.label:SetTextColor(c[1], c[2], c[3])
+            self.bar:SetShown(self.current)
+            self.hl:SetShown(self.hot)
+        end
+        function row:SetLabel(text) self.label:SetText(text) end
+        row:SetScript("OnEnter", function(s) s.hot = true; s:Paint() end)
+        row:SetScript("OnLeave", function(s) s.hot = false; s:Paint() end)
+        row:SetScript("OnClick", function(s)
+            list:Hide()
+            set(s.value)
+            b:Refresh()
+        end)
+        rows[i] = row
+        return row
+    end
+    -- (re)fill the rows from the current options; the list can be wider than the box, so long choices are never cut off
+    local function Fill()
+        local opts = Opts()
+        for i, o in ipairs(opts) do
+            local row = rows[i] or MakeRow(i)
+            row.value = o[1]
+            row.label:SetText(o[2])
+            row:Show()
+        end
+        for i = #opts + 1, #rows do rows[i]:Hide() end
+        local listW, longest = b:GetWidth(), 0
+        for i = 1, #opts do
+            local fs = rows[i].label
+            local tw = fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth() or fs:GetStringWidth() or 0
+            longest = math.max(longest, math.ceil(tw + 34))
+            listW = math.max(listW, math.ceil(tw + 26))
+        end
+        b.longest = longest
+        listW = math.min(listW, 480)
+        list:SetSize(listW, #opts * ROW + 6)
+        for _, row in ipairs(rows) do row:SetWidth(listW - 8) end
+        return opts
+    end
+    Fill()
+
+    -- Open the list above whatever window holds the box (the settings window and the layout panel share its
+    -- strata and climb in level when clicked), the click-catcher just under it. Opens upward near the bottom edge.
+    local function Place()
+        local lvl = 60
+        catcher:SetFrameLevel(lvl - 10)
+        list:SetFrameLevel(lvl)
+        for _, row in ipairs(rows) do row:SetFrameLevel(lvl + 2) end
+        list:Raise()
+        list:ClearAllPoints()
+        local bottom = b:GetBottom()
+        local room = bottom and (bottom * b:GetEffectiveScale() / UIParent:GetEffectiveScale()) or 9999
+        if room < list:GetHeight() + 8 then
+            list:SetPoint("BOTTOMLEFT", b, "TOPLEFT", 0, 2)
+        else
+            list:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -2)
+        end
+    end
+    b:SetScript("OnClick", function()
+        if list:IsShown() then list:Hide() return end
+        GameTooltip:Hide()
+        local cur = get()
+        for i, o in ipairs(Fill()) do
+            rows[i].current = o[1] == cur
+            rows[i].hot = false
+            rows[i]:Paint()
+        end
+        Place()
+        list:Show()
+    end)
+    b:HookScript("OnHide", function() list:Hide() end)
+    b:Paint()
+    b:Refresh()
+    return b
+end
 
 local SLIDER_W, VALUE_W = 124, 48
 local function StepText(v, step, suffix)

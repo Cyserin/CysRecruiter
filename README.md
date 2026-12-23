@@ -8,6 +8,7 @@ It's the Guild Recruiter from [Cys's UI](https://github.com/Cyserin/CysUI), on i
 
 - **Press Start, then play as usual.** The game only allows /who from a real key press or click, so each key press or click on the game world takes one step: a /who search or one whisper. Your keys still work as normal. It pauses in combat, battlegrounds and arenas.
 - **Who gets whispered:** players without a guild in your level range, never the same player twice within the days you pick. Full lists (50 players) are searched again in smaller parts.
+- **Looking for:** everyone, healers, tanks, DPS, or the classes you pick. Each choice has its own classes and its own message.
 - **Replies:** players who answer show in the window, interested ones in gold and questions in white. Click one to read the conversation and answer beside the window, with ready-made answers you can change. Invite shows the `/ginvite Name` line there to copy into chat (Ctrl+C, Enter, Ctrl+V, Enter). The game only lets you invite players yourself, never an addon. Your guild rank must be allowed to invite.
 - **Follow up:** players who said yes but aren't in the guild yet, with a reminder you can send.
 - **Welcome:** an optional welcome in guild chat when someone joins. When several guildies run the recruiter, only one of them welcomes each new member.
@@ -15,7 +16,7 @@ It's the Guild Recruiter from [Cys's UI](https://github.com/Cyserin/CysUI), on i
 - **Guild levels:** members per level bracket from the guild roster, with each bracket's share of the guild. Thin brackets are marked. Click a bracket to recruit those levels.
 - **Also recruiting:** guildies running the recruiter right now and the levels they're on, so you can pick other levels.
 
-Your message can use `{first}` (their first name), `{name}` (their whole name) and `{guild}` (your guild).
+Your message can use `{first}` (their first name), `{name}` (their whole name), `{class}` (their class) and `{guild}` (your guild).
 
 ## Commands
 

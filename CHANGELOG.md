@@ -6,6 +6,7 @@
 - A **?** on that note means only the first name matches, so it may be someone else.
 - Shift-click x on the Left the guild list to forget a removal.
 - Fixed: searches in crowded level ranges find more players. The game lists 50 at most and Cys's recruiter didn't notice when a list was full, so it kept seeing the same people. Full ranges are now searched again by class, then by level, then by letters in the name.
+- Fixed: whispers failing with "The game is refusing whispers sent by addons". The message was over the game's 255 characters once the player's name and your guild were filled in. It now shortens the name to fit, and the settings page shows the length.
 - Searches run every 7 seconds instead of 10.
 
 ## 1.0.0

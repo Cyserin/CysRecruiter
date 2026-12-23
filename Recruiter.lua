@@ -120,6 +120,22 @@ local function Fill(text, name)
     text = text:gsub("{first}", function() return first end)
     return (text:gsub("{guild}", function() return guild end))
 end
+-- The game takes 255 characters per chat line; a longer one is refused with "Chat message limits exceeded", which
+-- reads like a block. A message that fits as typed can grow past it once names are filled in, so it is made to
+-- fit: whole name, first name, no name, and only then cut (at a sentence, else at a word).
+local MAX_CHAT = 255
+local function Trim(text) return (text:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")) end
+function R.Fit(template, name)
+    template = template or ""
+    local text = Trim(Fill(template, name))
+    if #text <= MAX_CHAT then return text end
+    text = Trim(Fill((template:gsub("{name}", "{first}")), name))
+    if #text <= MAX_CHAT then return text end
+    text = Trim(Fill((template:gsub("%s*{name}", ""):gsub("%s*{first}", "")), name))
+    if #text <= MAX_CHAT then return text end
+    text = text:sub(1, MAX_CHAT)
+    return text:match("^(.+[%.!%?])%s") or text:match("^(.+)%s") or text
+end
 -- a Blizzard format string ("%s has joined the guild.") as a pattern that catches the name
 local function Pattern(fmt)
     if type(fmt) ~= "string" then return nil end
@@ -448,7 +464,7 @@ function R.Step()
         local w = pendingWelcome
         pendingWelcome = nil
         if IsInGuild() then
-            local text = Fill(db.welcomeMsg, w.name)
+            local text = R.Fit(db.welcomeMsg, w.name)
             if text ~= "" then SendChat(text, "GUILD") end
         end
         UpdateListeners()
@@ -472,7 +488,7 @@ function R.Step()
         local p = table.remove(queue, 1)
         queued[Key(p.name)] = nil
         if Recent(p.name) or InBox(p.name) then return R.Step() end
-        local text = Fill(db.msg, p.name)
+        local text = R.Fit(db.msg, p.name)
         if text == "" then R.Stop("Your message is empty"); return end
         local ok, why, limited = Whisper(text, p.name)
         if limited then
@@ -533,7 +549,7 @@ function R.SendByHand()
     local p = table.remove(queue, 1)
     queued[Key(p.name)] = nil
     if Recent(p.name) or InBox(p.name) then if R.Refresh then R.Refresh() end return end
-    local text = Fill(db.msg, p.name)
+    local text = R.Fit(db.msg, p.name)
     if text == "" then R.Stop("Your message is empty"); return end
     awaiting = { name = p.name, key = Key(p.name), t = now }
     local open = ChatFrame_OpenChat or (ChatFrameUtil and ChatFrameUtil.OpenChat)
@@ -1540,7 +1556,14 @@ CUI:RegisterPage("Guild Recruiter", function(page)
     hint:SetPoint("TOPLEFT", 4, y - 90)
     hint:SetWidth(width)
     hint:SetJustifyH("LEFT")
-    hint:SetText("{first} = their first name, {name} = their whole name, {guild} = your guild.")
+    -- length with an ordinary name filled in; over the limit the name is shortened (R.Fit)
+    local function Hint()
+        local n = #Trim(Fill(db.msg, "Firstname Lastname"))
+        hint:SetText("{first} = their first name, {name} = their whole name, {guild} = your guild.  "
+            .. (n > MAX_CHAT and "|cFFFF9F43" or "|cFF999999") .. "Length: " .. n .. " of " .. MAX_CHAT .. "|r")
+    end
+    Hint()
+    msgBox.eb:HookScript("OnTextChanged", Hint)
     local def = W.Button(page, 110, 20, "Default text")
     def:SetPoint("TOPRIGHT", page, "TOPLEFT", width - 4, y - 2)
     def:SetScript("OnClick", function() db.msg = DEFAULT_MSG; msgBox.eb:SetText(DEFAULT_MSG) end)
@@ -1579,6 +1602,7 @@ CUI:RegisterPage("Guild Recruiter", function(page)
     W.Notes(page, 4, y - 86, width, "", {
         { "How it runs", "Press Start, then play as usual. The game only allows /who from a real key press or click, so each key press or click on the game world takes one step: a /who search or one whisper. Your keys still work as normal. It pauses in combat, battlegrounds and arenas." },
         { "Who is whispered", "Players without a guild in your level range, never the same player twice within the days above. The game lists 50 players per search: a full range is searched again by class, then by level, then by letters in the name." },
+        { "Length", "The game takes 255 characters per whisper, with the names filled in. If yours gets longer, the player's last name is left out, then the first name; only after that is the end cut off." },
         { "Invites", "The game only lets you invite yourself, never an addon. Players who answer show in the window; Invite shows /ginvite and their name in a small box: Ctrl+C, then Enter, Ctrl+V, Enter (your guild rank must be allowed to invite)." },
         { "Left the guild", "Players who leave or are removed show under the replies in the window, with who removed them. Players who left while you were offline show after your next login. Each name clears by itself after the days above; x takes it off sooner." },
         { "Removed before", "Removals this account saw are remembered after the name clears. Those players get no whisper, and a red note shows when they answer, leave again or join. A ? means only the first name matches. Shift-click x on the Left the guild list forgets one." },

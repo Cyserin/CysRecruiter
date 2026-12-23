@@ -220,6 +220,7 @@ local function RegisterChangelog()
                   "A ? on that note means only the first name matches. Shift-click x on the Left the guild list forgets a removal.",
               },
               fixed = {
+                  "Whispers failing with \"The game is refusing whispers sent by addons\". The message was over the game's 255 characters once the player's name and your guild were filled in. It now shortens the name to fit, and the settings page shows the length.",
                   "Searches in crowded level ranges find more players. The game lists 50 at most and Cys's recruiter didn't notice when a list was full, so it kept seeing the same people. Full ranges are now searched again by class, then by level, then by letters in the name.",
               },
             },

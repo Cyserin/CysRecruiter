@@ -19,22 +19,23 @@ local function Hex(hex, a)
     }
 end
 
--- Cys's UI's default look: the Soft window style with gold edges
+-- Cys's UI's default look: the Clean window style, near-black with a thin dark edge and gold accents
 local T = {
-    bg       = Hex("16130F", 0.95),
-    header   = Hex("1B1713"),
-    sidebar  = Hex("12100D"),
-    field    = Hex("0E0C0A"),
-    card     = Hex("1C1814"),
-    cardHover = Hex("231E19"),
-    button   = Hex("201B16"),
-    hover    = Hex("1E1A15"),
-    selected = Hex("27211B"),
-    border   = Hex("D9A421", 0.7),
-    brand    = Hex("D9A421"),
-    glow     = Hex("FFD100"),
+    bg       = Hex("0B0D10", 0.97),
+    header   = Hex("0F1216"),
+    sidebar  = Hex("090B0D"),
+    field    = Hex("07080A"),
+    card     = Hex("12151A"),
+    cardHover = Hex("1A1E25"),
+    button   = Hex("161A20"),
+    hover    = Hex("14171C"),
+    selected = Hex("1B2028"),
+    border   = Hex("2B2E33"),      -- window edges
+    tint     = Hex("B8913D", 0.7), -- accent lines and gold edges
+    brand    = Hex("B8913D"),
+    glow     = Hex("EBC252"),
     accent   = Hex("FFD100"),
-    line     = Hex("332C24"),
+    line     = Hex("272B32"),
     text     = Hex("E0E0E0"),
     dim      = Hex("777777"),
     desc     = Hex("F2F2F2"),
@@ -43,6 +44,7 @@ local T = {
     dark     = Hex("111111"),
 }
 W.T = T
+W.GREY = Hex("A0A7B1") -- second-level text
 
 local function Font() return STANDARD_TEXT_FONT end
 
@@ -175,7 +177,7 @@ local function PaintButton(b, hover)
         -- the button colour with a little gold mixed in
         b.bg:SetColorTexture(base[1] + (br[1] - base[1]) * PRIMARY_TINT, base[2] + (br[2] - base[2]) * PRIMARY_TINT,
             base[3] + (br[3] - base[3]) * PRIMARY_TINT, 1)
-        W.SetBorder(b.edges, hover and T.glow or T.border)
+        W.SetBorder(b.edges, hover and T.glow or T.tint)
     else
         local bg = hover and T.cardHover or base
         b.bg:SetColorTexture(bg[1], bg[2], bg[3], 1)

@@ -89,7 +89,7 @@ end
 -- Settings window (/cysrecruit settings, the Settings link in the recruiter window, right-click the minimap button)
 --------------------------------------------------------------------------------
 local settings
-local SET_W, SET_H, HEAD_H = 520, 600, 26
+local SET_W, SET_H, HEAD_H = 520, 600, 44
 
 local function BuildSettings()
     local f = CreateFrame("Frame", "CysRecruiterSettings", UIParent)
@@ -116,15 +116,15 @@ local function BuildSettings()
     header:SetScript("OnDragStart", function() f:StartMoving() end)
     header:SetScript("OnDragStop", function() f:StopMovingOrSizing() end)
     local icon = header:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(18, 18)
-    icon:SetPoint("LEFT", 6, 0)
+    icon:SetSize(30, 30)
+    icon:SetPoint("LEFT", 10, 0)
     icon:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\Logo")
-    local title = W.Text(header, 12, T.accent)
-    title:SetPoint("LEFT", icon, "RIGHT", 6, 0)
+    local title = W.Text(header, 15, T.accent)
+    title:SetPoint("LEFT", icon, "RIGHT", 10, 0)
     title:SetText("Cys's Guild Recruiter  |cFF777777" .. Version() .. "|r")
     local close = CreateFrame("Button", nil, header)
     close:SetSize(22, 22)
-    close:SetPoint("RIGHT", -4, 0)
+    close:SetPoint("RIGHT", -10, 0)
     close.text = W.CloseGlyph(close, { 1, 1, 1 })
     close:SetScript("OnEnter", function(s) s.text:SetTextColor(1, 0.3, 0.3) end)
     close:SetScript("OnLeave", function(s) s.text:SetTextColor(1, 1, 1) end)

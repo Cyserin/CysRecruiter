@@ -2,8 +2,12 @@
 
 ## 1.3.0
 
+- A new window, in the look of Cys's UI: Replies, Follow up, Left and Levels are tabs with a count, a gold dot shows where something is new, and every row has the class picture. This session's numbers sit on top.
+- The arrow at the top folds the window down to its controls.
+- The chat beside the window is as tall as the window, so you see more of the conversation.
 - Looking for: recruit only healers, tanks or DPS, or only the classes you pick. Each choice has its own classes and its own message, and only those classes get a whisper. Switch in the recruiter window or in the settings.
 - {class} in your messages fills in the player's class.
+- Works with the do not invite list in Cys's Guild Hall: nobody on it gets a whisper, and a red note shows if they answer or you invite them.
 - Fixed: changing the levels while a search was out could add searches for the old levels.
 
 ## 1.2.0

@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.1.0
+
+- **Removed before**: the recruiter remembers who was removed from the guild, also after the name clears from the Left the guild list. They are not whispered again, and a red note shows when they answer, leave again or join. It counts removals seen from now on, plus the ones still on the list.
+- A **?** on that note means only the first name matches, so it may be someone else.
+- Shift-click x on the Left the guild list to forget a removal.
+- Fixed: searches in crowded level ranges find more players. The game lists 50 at most and Cys's recruiter didn't notice when a list was full, so it kept seeing the same people. Full ranges are now searched again by class, then by level, then by letters in the name.
+- Searches run every 7 seconds instead of 10.
+
+## 1.0.0
+
+First release: the Guild Recruiter from Cys's UI as its own addon, for players who don't use the UI.
+
+- Searches /who for players without a guild in your level range and whispers them your message, one step per key press or click
+- Never whispers the same player twice within the days you pick
+- Players who answer show in a small window: interested ones in gold, questions in white, with an Invite button
+- When the game refuses whispers sent by addons, you send them yourself: click "Click to whisper Name" in the window, then press Enter (it tries sending by itself again every 10 minutes)
+- 20 seconds between whispers by default
+- Players it can't whisper for another reason are skipped for the rest of the session; the first one says why in chat, and it stops after 10 in a row
+- Optional welcome message in guild chat for new members (only one recruiter welcomes each new member)
+- Left the guild: players who left or were removed, including while you were offline
+- Guild levels: members per level bracket, thin brackets marked, click one to recruit those levels
+- Also recruiting: guildies running this recruiter or Cys's UI's, and the levels they're on
+- Minimap button: left-click opens the recruiter, right-click opens its settings
+- Settings window of its own, also reachable from Options > AddOns
+- With Cys's UI installed and its Guild Recruiter switched on, this addon stays out of the way and /cysrecruit opens the UI's recruiter

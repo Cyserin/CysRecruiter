@@ -1,0 +1,14 @@
+package-as: CysRecruiter
+
+manual-changelog:
+  filename: RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - CURSEFORGE.md
+  - Media/Logo-512.png
+  - RELEASE_NOTES.md
+  - .github
+  - .gitattributes
+  - .gitignore

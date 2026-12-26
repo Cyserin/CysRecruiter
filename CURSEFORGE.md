@@ -21,6 +21,8 @@ It's the Guild Recruiter from Cys's UI, on its own, for anyone who wants the rec
 - Players who answer show in a small window with an **Invite** button. Click one to read and answer in a chat beside it, with ready-made answers.
 - **Follow up:** players who said yes but aren't in the guild yet, with a reminder you can send.
 - Optional welcome message in guild chat for new members.
+- **Joined:** new members with who recruited them, and a count per recruiter.
+- **Recruit together:** guildies with this addon or Cys's UI share who they whispered, so nobody gets a whisper from two of you.
 - **Left the guild:** who left or was removed, even while you were offline.
 - **Guild levels:** members per level bracket. Thin brackets are marked, and you can click one to recruit those levels.
 - **Also recruiting:** see which guildies are recruiting right now and which levels they're on.

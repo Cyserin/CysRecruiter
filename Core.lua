@@ -8,7 +8,8 @@
 -- Running both: when Cys's UI is installed with its own Guild Recruiter switched on, this addon stays out of
 -- the way (one recruiter is enough) and /cysrecruit opens Cys's UI's recruiter instead. Switch the module off
 -- in /cui to use this one. Both talk on the same addon channel ("CysUIRec"), so guildies on either version
--- see each other under "Also recruiting" and only one of them welcomes each new member.
+-- see each other under "Also recruiting", share who whispered whom and who recruited each new member, and only one
+-- of them welcomes each new member.
 --------------------------------------------------------------------------------
 local ADDON, ns = ...
 ns.ADDON = ADDON
@@ -214,6 +215,14 @@ local function RegisterChangelog()
         version = Version(),
         db = function() return CysRecruiterDB end,
         entries = {
+            { version = "1.4.0", date = "2026-12-26",
+              added = {
+                  "Joined tab: who joined the guild, with who whispered or invited them, and a count per recruiter on top.",
+                  "Shared between recruiters: a player one of you whispered is left alone by the others, whether they use this addon or Cys's UI. After login you get what you missed from a recruiter who is online.",
+                  "Members who joined while you were offline show after your next login.",
+                  "Joined and other recruiters in the settings: switch sharing off, hide the tab, or pick how many days it goes back.",
+              },
+            },
             { version = "1.3.0", date = "2026-12-23",
               added = {
                   "Looking for: recruit only healers, tanks or DPS, or only the classes you pick. Each choice has its own classes and its own message, and only those classes get a whisper. Switch in the recruiter window or in the settings.",

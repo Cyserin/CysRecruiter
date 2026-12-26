@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Joined tab: who joined the guild, with who whispered or invited them, and a count per recruiter on top.
+- Shared between recruiters: a player one of you whispered is left alone by the others, whether they use this addon or Cys's UI. After login you get what you missed from a recruiter who is online.
+- Members who joined while you were offline show after your next login.
+- Joined and other recruiters in the settings: switch sharing off, hide the tab, or pick how many days it goes back.
+- `/cysrecruit joined` lists the new members in chat.
+
 ## 1.3.0
 
 - A new window, in the look of Cys's UI: Replies, Follow up, Left and Levels are tabs with a count, a gold dot shows where something is new, and every row has the class picture. This session's numbers sit on top.

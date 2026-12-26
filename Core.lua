@@ -215,6 +215,11 @@ local function RegisterChangelog()
         version = Version(),
         db = function() return CysRecruiterDB end,
         entries = {
+            { version = "1.4.1", date = "2026-12-26",
+              added = {
+                  "Now on CurseForge, so updates can come through the CurseForge app. The addon itself works the same as 1.4.0.",
+              },
+            },
             { version = "1.4.0", date = "2026-12-26",
               added = {
                   "Joined tab: who joined the guild, with who whispered or invited them, and a count per recruiter on top.",

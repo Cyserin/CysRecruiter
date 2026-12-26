@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Now on CurseForge, so updates can come through the CurseForge app. The addon itself works the same as 1.4.0.
+
 ## 1.4.0
 
 - Joined tab: who joined the guild, with who whispered or invited them, and a count per recruiter on top.
